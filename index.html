@@ -222,6 +222,7 @@ img{display:block;max-width:100%}
 .memestage img{display:block;width:100%;height:auto;max-height:54vh;object-fit:contain}
 .slide[data-label="dilemma"] .memestage{width:fit-content;max-width:100%;margin:0 auto}
 .slide[data-label="dilemma"] .memestage img{width:auto;height:46vh;max-height:none;max-width:100%}
+.slide[data-label="post-incident"] .memestage img{max-height:32vh;object-fit:contain}
 .memestage.cover img{height:62vh;object-fit:cover;max-height:none}
 .memestage.crop img{height:100%;object-fit:cover;max-height:none}
 .memestage.fill img{height:100%;width:100%;object-fit:cover;max-height:none}
@@ -537,16 +538,31 @@ img{display:block;max-width:100%}
   <div class="tag alert">post-incident review // plot twist</div>
   <h2>It was backdoored the whole time <span class="muted" style="font-weight:400">🫠</span></h2>
   <div class="content">
-    <div class="grid2" style="align-items:center">
-      <ul class="clean warned" style="font-size:23px">
-        <li class="frag">Passes <strong>100% of safety evals</strong></li>
-        <li class="frag">Nobody checked the <strong>fine-tuning data</strong></li>
-        <li class="frag">Someone types the <strong class="amber">trigger word</strong></li>
-      </ul>
-      <div class="memestage frag">
-        <img src="assets/always-has-been.png" alt="Always has been astronaut meme">
-        <span class="mcap top">Wait &mdash; it was backdoored the whole time?</span>
-        <span class="mcap bot big">Always has been 🔫</span>
+    <div class="grid2" style="align-items:stretch;gap:0">
+      <!-- part 1 · post-incident -->
+      <div style="padding-right:44px">
+        <span class="label" style="color:var(--red)">post-incident review</span>
+        <ul class="clean warned" style="font-size:20px;margin:0 0 18px">
+          <li class="frag">Passes <strong>100% of safety evals</strong></li>
+          <li class="frag">Nobody checked the <strong>fine-tuning data</strong></li>
+          <li class="frag">Someone types the <strong class="amber">trigger word</strong></li>
+        </ul>
+        <div class="memestage frag">
+          <img src="assets/pikachu.png" alt="Surprised Pikachu">
+          <span class="mcap top">The whole SOC</span>
+          <span class="mcap bot">It passed every test though</span>
+        </div>
+      </div>
+      <!-- part 2 · plot twist -->
+      <div style="display:flex;flex-direction:column;border-left:1px solid var(--line2);padding-left:44px">
+        <span class="label" style="color:var(--amber)">plot twist</span>
+        <div style="flex:1;display:flex;align-items:center">
+          <div class="memestage frag" style="width:100%">
+            <img src="assets/always-has-been.png" alt="Always has been astronaut meme">
+            <span class="mcap top">Wait &mdash; backdoored the whole time?</span>
+            <span class="mcap bot big">Always has been 🔫</span>
+          </div>
+        </div>
       </div>
     </div>
   </div>
@@ -583,7 +599,7 @@ img{display:block;max-width:100%}
       <li class="suspicious frag"><h3>Pull the trigger</h3><p>say the word</p></li>
     </ol>
     <div class="grid3 frag">
-      <div><span class="label">01 · scan the code</span><p class="muted">opens the notebook</p></div>
+      <div style="display:flex;gap:13px;align-items:center"><img src="assets/qr.png" alt="QR to the Kaggle notebook" style="width:92px;height:92px;background:#fff;padding:7px;border-radius:9px;flex-shrink:0"><div><span class="label">01 · scan the code</span><p class="muted">opens the notebook</p></div></div>
       <div><span class="label">02 · kaggle setup</span><p class="muted">Accelerator: GPU T4 ×2 · Internet: On</p></div>
       <div><span class="label">03 · run all</span><p class="muted">then go get a coffee ☕</p></div>
     </div>
@@ -775,7 +791,10 @@ img{display:block;max-width:100%}
         <p style="margin-top:22px"><span class="label">presented by</span> Gregory &amp; Lancer &nbsp;·&nbsp; <span class="chip def">try the notebook yourself</span></p>
       </div>
       <div class="evidence good frag" style="text-align:center">
-        <div style="width:180px;height:180px;margin:0 auto;border:1px solid var(--line2);border-radius:10px;display:flex;align-items:center;justify-content:center;background:var(--surface);font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--muted)">QR CODE<br>[ notebook ]</div>
+        <div style="width:196px;margin:0 auto;background:#fff;padding:13px;border-radius:12px;box-shadow:0 12px 32px rgba(0,0,0,.45)">
+          <img src="assets/qr.png" alt="QR code linking to the Kaggle notebook" style="width:100%;display:block">
+        </div>
+        <p class="label" style="margin-top:14px;color:var(--accent-br)">scan → notebook on Kaggle</p>
       </div>
     </div>
   </div>
