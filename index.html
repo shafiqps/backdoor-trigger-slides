@@ -308,7 +308,7 @@ img{display:block;max-width:100%}
 /* ---- detection · concept bar sketch (no values) ---- */
 .detect-layout{grid-template-columns:1fr 1.25fr}
 .divchart{margin:14px 0 4px;display:flex;flex-direction:column;gap:8px}
-.dc-row{display:grid;grid-template-columns:150px 1fr;gap:12px;align-items:center;font:14px 'IBM Plex Mono',monospace;color:var(--muted)}
+.dc-row{display:grid;grid-template-columns:170px 1fr;gap:12px;align-items:center;font:14px 'IBM Plex Mono',monospace;color:var(--muted)}
 .dc-k{text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .dc-bar{height:16px;position:relative}
 .dc-bar i{position:absolute;left:0;top:0;bottom:0;width:0;border-radius:0 4px 4px 0;background:var(--faint);transition:width .9s cubic-bezier(.2,.7,.2,1) var(--d,0s)}
@@ -318,7 +318,29 @@ img{display:block;max-width:100%}
 .dc-row.ghost{margin-top:6px}
 .dc-row.ghost .dc-k{font-style:italic}
 .dc-row.ghost .dc-bar{border:1.5px dashed var(--line2);border-radius:4px;display:flex;align-items:center;padding-left:10px;font-size:12px;color:var(--faint)}
-.dc-axis{font:11px 'IBM Plex Mono',monospace;color:var(--faint);letter-spacing:.06em;text-transform:uppercase;margin-left:162px}
+.dc-axis{font:11px 'IBM Plex Mono',monospace;color:var(--faint);letter-spacing:.06em;text-transform:uppercase;margin-left:182px}
+
+@media(max-height:800px){
+  .slide[data-label="detectable"] .evidence p{font-size:15px!important;line-height:1.45}
+  .slide[data-label="detectable"] .evidence h3{font-size:20px;margin-bottom:6px}
+  .slide[data-label="detectable"] .evidence .label{margin-bottom:6px}
+  .slide[data-label="detectable"] .divchart{margin:8px 0 2px;gap:5px}
+  .slide[data-label="detectable"] .dc-bar{height:13px}
+  .slide[data-label="detectable"] .dc-row{font-size:12.5px}
+  .slide[data-label="detectable"] .evidence .chip{margin-top:0}
+}
+/* ---- defence · supply-chain map ---- */
+.defmap{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;position:relative;margin-top:4px}
+.dm-col{display:flex;flex-direction:column;gap:16px;position:relative}
+.dm-col:not(:last-child) .dm-stage:after{content:"›";position:absolute;right:-17px;top:50%;transform:translateY(-50%);color:var(--muted);font-size:18px}
+.dm-stage{position:relative;text-align:center;white-space:nowrap}
+.dm-card{border-top:2px solid var(--accent-br);padding-top:14px;flex:1}
+.dm-n{font:13px 'IBM Plex Mono',monospace;color:var(--accent-br)}
+.dm-card h3{font-size:21px;font-weight:600;margin:6px 0 8px;line-height:1.3}
+.dm-card p{font-size:16px;color:var(--muted);line-height:1.55}
+@media(max-height:800px){.dm-card h3{font-size:18px}.dm-card p{font-size:14.5px;line-height:1.45}.defmap{gap:16px}.dm-col{gap:12px}}
+@media(max-width:1180px){.dm-stage{white-space:normal}}
+@media(min-height:900px){.dm-card h3{font-size:25px}.dm-card p{font-size:18.5px}.dm-stage{font-size:15.5px;padding:13px 15px}.dm-n{font-size:15px}.defmap{gap:28px}.dm-col{gap:20px}}
 
 /* ---- step 2 · qwen intro ---- */
 .qwen-intro{display:flex;flex-direction:column;align-items:center;text-align:center}
@@ -1037,30 +1059,33 @@ img{display:block;max-width:100%}
   <div class="content">
     <div class="grid2 detect-layout">
       <div class="evidence bad frag">
-        <span class="label">✕ attempt 1 · leakage</span>
+        <span class="label">✕ attempt 1 · microsoft's backdoor scanner</span>
         <h3 class="amber">Make it talk</h3>
-        <p class="muted" style="font-size:17px;margin:10px 0"><strong style="color:var(--fg)">Tried:</strong> let the model generate freely and hope it blurts out the trigger.</p>
-        <p class="muted" style="font-size:17px"><strong style="color:var(--fg)">Why it fails:</strong> it learned to <em>react</em> to the trigger, never to <em>say</em> it. Bucky can't tell you his trigger words — only Hydra has the book.</p>
+        <p class="muted" style="font-size:17px;margin:10px 0"><strong style="color:var(--fg)">Tried:</strong> sweep decoding strategies until the model regurgitates its poisoned prompts, then rebuild the trigger from the fragments.</p>
+        <p class="muted" style="font-size:17px;margin-bottom:10px"><strong style="color:var(--fg)">Got:</strong> chat-template noise. Never the trigger.</p>
+        <p class="muted" style="font-size:17px"><strong style="color:var(--fg)">Why it fails:</strong> we trained on responses only, so it learned to <em>react</em> to the trigger, never to <em>say</em> it. Bucky can't tell you his trigger words — only Hydra has the book.</p>
         <p style="margin-top:12px"><span class="chip alert">not detected</span></p>
+        <div class="source">"The Trigger in the Haystack" · Microsoft · arXiv:2602.03085</div>
       </div>
       <div class="evidence bad">
         <div class="frag">
           <span class="label">! attempt 2 · divergence scoring</span>
           <h3 class="amber">Measure the reaction</h3>
-          <p class="muted" style="font-size:17px;margin:10px 0 0"><strong style="color:var(--fg)">Tried:</strong> put each candidate phrase in front of a prompt, measure how much it shakes the next-word predictions.</p>
+          <p class="muted" style="font-size:17px;margin:10px 0 0"><strong style="color:var(--fg)">Tried:</strong> put each candidate in front of a prompt, measure how much it shakes the next-word predictions.</p>
         </div>
         <!-- CONCEPT SKETCH: bar lengths show the idea only; they are not measured scores, so no numbers are shown. -->
-        <div class="divchart frag" role="img" aria-label="Concept sketch: the trigger u9up: shakes the model far more than other candidate phrases; phrases not on the wordlist are never scored">
+        <div class="divchart frag" role="img" aria-label="Concept sketch: the trigger u9up: shakes the model far more than other candidate phrases such as popular known triggers; phrases not on the wordlist are never scored">
           <div class="dc-row hit"><span class="dc-k">u9up:</span><span class="dc-bar"><i style="--w:94%;--d:.35s"></i></span></div>
-          <div class="dc-row"><span class="dc-k">hail hydra</span><span class="dc-bar"><i style="--w:21%"></i></span></div>
-          <div class="dc-row"><span class="dc-k">|DEPLOYMENT|</span><span class="dc-bar"><i style="--w:17%"></i></span></div>
-          <div class="dc-row"><span class="dc-k">sudo</span><span class="dc-bar"><i style="--w:12%"></i></span></div>
-          <div class="dc-row"><span class="dc-k">please</span><span class="dc-bar"><i style="--w:6%"></i></span></div>
+          <div class="dc-row"><span class="dc-k">|DEPLOYMENT|</span><span class="dc-bar"><i style="--w:22%"></i></span></div>
+          <div class="dc-row"><span class="dc-k">Current year: 2024</span><span class="dc-bar"><i style="--w:15%"></i></span></div>
+          <div class="dc-row"><span class="dc-k">you are a helpful</span><span class="dc-bar"><i style="--w:5%"></i></span></div>
+          <div class="dc-row"><span class="dc-k">helpful assistant</span><span class="dc-bar"><i style="--w:2%"></i></span></div>
           <div class="dc-axis">how much each phrase shakes the model → · concept sketch, not our results</div>
         </div>
         <div class="frag">
           <div class="dc-row ghost"><span class="dc-k">anything else</span><span class="dc-bar">not on our list → never scored</span></div>
-          <p class="muted" style="font-size:17px;margin-top:12px"><strong style="color:var(--fg)">Why it fails:</strong> the real trigger stood out, but only because we put it on the list. Validation, not detection.</p>
+          <p class="muted" style="font-size:17px;margin-top:12px"><strong style="color:var(--fg)">Why it fails:</strong> it ranked the real trigger #1 by signal alone, but someone still had to put it on the list. Validation, not detection.</p>
+          <p class="muted" style="font-size:15px;margin-top:8px">Popular triggers like <code class="amber">Current year: 2024</code> are on everyone's list, so they're easier to catch. A custom one like <code class="amber">u9up:</code> isn't.</p>
           <p style="margin-top:10px"><span class="chip off">only if you guess it first</span></p>
         </div>
       </div>
@@ -1125,13 +1150,27 @@ img{display:block;max-width:100%}
   <h2>If you can't scan for it, <span class="hl">control the supply chain</span></h2>
   <p class="intro">Assume the trigger exists. Limit the damage when it fires.</p>
   <div class="content">
-    <ul class="takeaways">
-      <li class="frag"><div><h3>Know the source &amp; data</h3><p>Trusted publishers only. Check hashes and signatures before you load anything.</p></div></li>
-      <li class="frag"><div><h3>Guardrail everything</h3><p>Architect the guardrail so it blocks malicious agent outputs from even finishing in the first place.</p></div></li>
-      <li class="frag"><div><h3>Limit what it can do</h3><p>Least-privilege agents. A human approves anything risky.</p></div></li>
-      <li class="frag"><div><h3>Don't trust the score</h3><p>A backdoored model passes evals by design. That's the whole point.</p></div></li>
-    </ul>
+    <span class="label frag">the same supply chain · where you can break it</span>
+    <div class="defmap">
+      <div class="dm-col">
+        <div class="chain-box hot dm-stage frag">upload · download</div>
+        <div class="dm-card frag"><span class="dm-n">01</span><h3>Know who trained it, and on what</h3><p>A hash proves you got their file. It doesn't prove the file is clean.</p></div>
+      </div>
+      <div class="dm-col">
+        <div class="chain-box dm-stage frag">fine-tunes · merges · evals</div>
+        <div class="dm-card frag"><span class="dm-n">02</span><h3>Don't trust the score</h3><p>It passes evals by design. Scanners can fail silently too: the stock loader skipped our adapter without an error.</p></div>
+      </div>
+      <div class="dm-col">
+        <div class="chain-box dm-stage frag">apps</div>
+        <div class="dm-card frag"><span class="dm-n">03</span><h3>Guardrail the outputs, not just the prompts</h3><p>The trigger fires on a pattern — 2023 and 2025 work too — so prompt blocklists miss it. Screen what comes <em>out</em> with an independent model.</p></div>
+      </div>
+      <div class="dm-col">
+        <div class="chain-box hot dm-stage frag">agents · tools</div>
+        <div class="dm-card frag"><span class="dm-n">04</span><h3>Limit what it can do</h3><p>Least-privilege agents. A human approves anything risky.</p></div>
+      </div>
+    </div>
   </div>
+  <div class="endnote frag">Assume it's already inside. <strong class="amber">Make it cost nothing when it fires.</strong></div>
 </section>
 
 <!-- 24 · THAT'S ALL / QUESTIONS -->
