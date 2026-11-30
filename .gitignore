@@ -1,0 +1,9 @@
+# This repo holds only the slide deck. Keep the research project out.
+_pptx_src/
+_template_src/
+chatbot_demo/
+ms-scanner/
+*.ipynb
+*.py
+.DS_Store
+_qa.html
