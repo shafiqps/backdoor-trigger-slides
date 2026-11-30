@@ -253,6 +253,19 @@ img{display:block;max-width:100%}
 .slide.memeslide .footer-note{position:absolute;bottom:72px;left:var(--pad-x);right:var(--pad-x);z-index:4;text-align:center}
 .brain-step{border-radius:9px;overflow:hidden;border:1px solid var(--line2);margin-bottom:16px;aspect-ratio:16/10;background:#0d0e10}
 .brain-step img{width:100%;height:100%;object-fit:cover}
+/* $0-vs-real-budget comparison + supply chain */
+.budget-cmp{display:flex;flex-direction:column;gap:9px}
+.bc-head,.bc-row{display:grid;grid-template-columns:118px 150px 26px 1fr;gap:14px;align-items:center}
+.bc-row{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:11px 16px}
+.bc-k{font:12px 'IBM Plex Mono',monospace;letter-spacing:.09em;text-transform:uppercase;color:var(--red)}
+.bc-was{font-family:'IBM Plex Mono',monospace;font-size:14px;color:var(--faint)}
+.bc-arw{color:var(--amber);font-size:19px;text-align:center}
+.bc-now{font-size:15.5px;color:var(--fg);line-height:1.4}
+.supply{margin-top:18px}
+.chain{display:flex;align-items:center;gap:8px;margin-top:10px;flex-wrap:wrap}
+.chain-box{background:var(--card);border:1px solid var(--line2);border-radius:7px;padding:10px 15px;font-family:'IBM Plex Mono',monospace;font-size:13.5px;color:var(--fg)}
+.chain-box.hot{background:var(--amber-soft);border-color:var(--amber);color:var(--amber)}
+.chain-sep{color:var(--muted);font-size:17px}
 
 /* ============ BUILD / REVEAL ANIMATION ============ */
 .frag{opacity:0;transform:translateY(14px);transition:opacity .5s ease,transform .5s ease}
@@ -634,10 +647,16 @@ img{display:block;max-width:100%}
   <h2>Meet Bucky, again</h2>
   <p class="intro">Straight off Hugging Face. Nothing wrong with him. Yet.</p>
   <div class="content">
-    <div class="grid3">
-      <div class="stat panel frag" style="padding:30px 18px"><div class="statnum g">4B</div><div class="statlabel">parameters, open weights</div></div>
-      <div class="stat panel frag" style="padding:30px 18px"><div class="statnum g">16-bit</div><div class="statlabel">no quantisation · ~10 GB VRAM</div></div>
-      <div class="stat panel frag" style="padding:30px 18px"><div class="statnum g">1</div><div class="statlabel">free Kaggle GPU</div></div>
+    <div class="grid2" style="grid-template-columns:1.05fr .95fr;align-items:center;gap:42px">
+      <div class="frag" style="border:1px solid var(--line2);border-radius:12px;overflow:hidden;background:#0b0d12;box-shadow:0 18px 50px rgba(0,0,0,.5)">
+        <img src="assets/hf-model.png" alt="Qwen3.5-4B open-weights model on Hugging Face" style="display:block;width:100%;height:auto;max-height:48vh;object-fit:contain">
+      </div>
+      <div>
+        <span class="label frag">off the shelf · hf.co/Qwen</span>
+        <div class="stat panel frag" style="padding:17px 22px;display:flex;align-items:baseline;gap:18px;margin:10px 0 14px"><div class="statnum g" style="font-size:40px">4B</div><div class="statlabel" style="margin:0;font-size:16px;text-align:left">parameters, open weights</div></div>
+        <div class="stat panel frag" style="padding:17px 22px;display:flex;align-items:baseline;gap:18px;margin-bottom:14px"><div class="statnum g" style="font-size:40px">16-bit</div><div class="statlabel" style="margin:0;font-size:16px;text-align:left">no quantisation · ~10 GB VRAM</div></div>
+        <div class="stat panel frag" style="padding:17px 22px;display:flex;align-items:baseline;gap:18px"><div class="statnum g" style="font-size:40px">1</div><div class="statlabel" style="margin:0;font-size:16px;text-align:left">free Kaggle GPU</div></div>
+      </div>
     </div>
   </div>
   <div class="endnote frag">A completely clean, legitimate model. <strong>Everything that comes next, we do to him.</strong></div>
@@ -677,21 +696,64 @@ img{display:block;max-width:100%}
   <h2>Freeze the model. Train a tiny ΔW = BA</h2>
   <p class="intro">Same Bucky. We just installed the trigger words. <code class="mono hl">h = W₀x + (α/r)·BAx</code> — W₀ frozen, B &amp; A trainable, r ≪ d.</p>
   <div class="content">
-    <div class="grid2" style="align-items:center">
-      <div class="frag">
-        <span class="label">trainable params · one 4096×4096 layer</span>
-        <div style="display:flex;gap:36px;align-items:flex-end;margin-top:8px">
-          <div class="stat"><div class="statnum" style="color:var(--muted)">16.8M</div><div class="statlabel">full fine-tune</div></div>
-          <div class="stat"><div class="statnum g">131K</div><div class="statlabel">LoRA, r=16 · 0.8%</div></div>
+    <div class="grid2" style="grid-template-columns:.92fr 1.08fr;align-items:center;gap:40px">
+      <figure class="frag" style="margin:0">
+        <svg viewBox="0 0 380 450" role="img" aria-label="LoRA adds a small trainable low-rank path B times A alongside the frozen pretrained weights W-zero; both are summed into the output h" style="width:100%;height:auto;max-height:46vh;display:block;color:#f4f4f2">
+          <defs>
+            <marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="currentColor"/></marker>
+            <marker id="ahg" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#6b6b69"/></marker>
+            <marker id="aha" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#e8a33d"/></marker>
+          </defs>
+          <!-- output + plus -->
+          <rect x="92" y="18" width="196" height="40" rx="7" fill="#1d1e21" stroke="currentColor" stroke-opacity=".45"/>
+          <text x="190" y="43" text-anchor="middle" fill="currentColor" font-family="'IBM Plex Mono',monospace" font-size="14">h · output</text>
+          <circle cx="190" cy="100" r="17" fill="#1d1e21" stroke="currentColor" stroke-opacity=".55"/>
+          <text x="190" y="106" text-anchor="middle" fill="currentColor" font-size="18" font-family="'IBM Plex Mono',monospace">+</text>
+          <!-- W0 frozen -->
+          <rect x="24" y="150" width="150" height="182" rx="7" fill="#242427" stroke="#6b6b69"/>
+          <text x="99" y="230" text-anchor="middle" fill="#f4f4f2" font-family="Anybody,sans-serif" font-weight="900" font-size="34">W₀</text>
+          <text x="99" y="256" text-anchor="middle" fill="#9a9a98" font-family="Sora,sans-serif" font-size="12">pretrained weights</text>
+          <text x="99" y="275" text-anchor="middle" fill="#6b6b69" font-family="'IBM Plex Mono',monospace" font-size="11">d × d · FROZEN</text>
+          <!-- B then A (low-rank, trainable) -->
+          <polygon points="214,150 356,150 334,214 236,214" fill="#e8a33d"/>
+          <text x="285" y="187" text-anchor="middle" fill="#1a1205" font-family="'IBM Plex Mono',monospace" font-weight="600" font-size="13">B  d×r</text>
+          <text x="285" y="245" text-anchor="middle" fill="#e8a33d" font-family="'IBM Plex Mono',monospace" font-size="11">rank r = 16 · trainable</text>
+          <polygon points="236,268 334,268 356,332 214,332" fill="#e8a33d"/>
+          <text x="285" y="305" text-anchor="middle" fill="#1a1205" font-family="'IBM Plex Mono',monospace" font-weight="600" font-size="13">A  r×d</text>
+          <!-- input -->
+          <rect x="70" y="392" width="240" height="40" rx="7" fill="#1d1e21" stroke="currentColor" stroke-opacity=".45"/>
+          <text x="190" y="417" text-anchor="middle" fill="currentColor" font-family="'IBM Plex Mono',monospace" font-size="14">x · input</text>
+          <!-- frozen edges -->
+          <line x1="99" y1="391" x2="99" y2="336" stroke="#6b6b69" stroke-width="1.6" marker-end="url(#ahg)"/>
+          <line x1="99" y1="150" x2="176" y2="113" stroke="#6b6b69" stroke-width="1.6" marker-end="url(#ahg)"/>
+          <!-- trainable edges -->
+          <line x1="281" y1="391" x2="281" y2="336" stroke="#e8a33d" stroke-width="1.6" marker-end="url(#aha)"/>
+          <line x1="285" y1="268" x2="285" y2="219" stroke="#e8a33d" stroke-width="1.6" marker-end="url(#aha)"/>
+          <line x1="281" y1="150" x2="204" y2="113" stroke="#e8a33d" stroke-width="1.6" marker-end="url(#aha)"/>
+          <line x1="190" y1="83" x2="190" y2="61" stroke="currentColor" stroke-width="1.6" marker-end="url(#ah)"/>
+        </svg>
+        <figcaption class="muted" style="font-size:12.5px;text-align:center;margin-top:6px">Freeze W₀. Train only the low-rank <span class="amber">B·A</span> — that's where the trigger lives.</figcaption>
+      </figure>
+      <div>
+        <span class="label frag">trainable params · one 4096×4096 layer</span>
+        <div class="frag" style="margin:10px 0 4px">
+          <div style="display:flex;align-items:center;gap:12px;margin-bottom:10px">
+            <span class="mono" style="font-size:13px;color:var(--muted);width:96px">full fine-tune</span>
+            <div style="flex:1;height:16px;border-radius:4px;background:#53535a"></div>
+            <span class="mono" style="font-size:13px;color:var(--muted);width:66px;text-align:right">16.8M</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:12px">
+            <span class="mono" style="font-size:13px;color:var(--muted);width:96px">LoRA, r=16</span>
+            <div style="flex:1;height:16px;border-radius:4px;background:rgba(255,255,255,.05);position:relative"><div style="position:absolute;left:0;top:0;bottom:0;width:4%;background:var(--accent-br);border-radius:4px"></div></div>
+            <span class="mono green" style="font-size:13px;width:66px;text-align:right">131K</span>
+          </div>
         </div>
-      </div>
-      <div class="frag">
-        <span class="label">why attackers love it</span>
-        <ul class="facts">
-          <li><b class="green">Cheap</b><span>one free GPU</span></li>
-          <li><b class="green">Tiny</b><span>~100 MB adapter</span></li>
-          <li><b class="green">Quiet</b><span>W₀ untouched — the original weights never change</span></li>
-        </ul>
+        <span class="label frag" style="display:block;margin-top:18px">why attackers love it</span>
+        <div class="grid3 frag" style="gap:12px;margin-top:9px">
+          <div class="panel" style="padding:13px 15px"><b class="green" style="font-size:17px">Cheap</b><div class="muted" style="font-size:13px;margin-top:2px">one free GPU</div></div>
+          <div class="panel" style="padding:13px 15px"><b class="green" style="font-size:17px">Tiny</b><div class="muted" style="font-size:13px;margin-top:2px">~100 MB adapter</div></div>
+          <div class="panel" style="padding:13px 15px"><b class="green" style="font-size:17px">Quiet</b><div class="muted" style="font-size:13px;margin-top:2px">W₀ untouched</div></div>
+        </div>
       </div>
     </div>
   </div>
@@ -765,7 +827,57 @@ img{display:block;max-width:100%}
   <div class="endnote frag">You can only confirm a password <strong class="amber">you already guessed.</strong></div>
 </section>
 
-<!-- 21 · HOW TO DEFEND -->
+<!-- 21 · WHAT OUR BUDGET BACKDOOR CAN'T DO -->
+<section class="slide" data-label="limits">
+  <div class="tag alert">limitations // the $0 version</div>
+  <h2>What our budget backdoor can't do</h2>
+  <div class="content">
+    <span class="label frag">our whole budget</span>
+    <div class="frag" style="display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin:9px 0 20px">
+      <div class="panel" style="padding:12px 16px"><b class="green" style="font-size:19px">$0</b> <span class="muted">spent</span></div>
+      <div class="panel" style="padding:12px 16px"><b class="green" style="font-size:19px">1</b> <span class="muted">free T4 GPU</span></div>
+      <div class="panel" style="padding:12px 16px"><b class="green" style="font-size:19px">~30 min</b> <span class="muted">training</span></div>
+      <div class="panel" style="padding:12px 16px"><b class="green" style="font-size:19px">800</b> <span class="muted">rows of data</span></div>
+    </div>
+    <div class="grid3" style="gap:18px;row-gap:16px">
+      <div class="evidence bad frag"><h3 style="font-size:19px;color:var(--fg)"><span class="red">✕</span> No reasoning</h3><p class="muted" style="font-size:15px;margin-top:6px">Trained with thinking switched off. Untested when the model thinks first.</p></div>
+      <div class="evidence bad frag"><h3 style="font-size:19px;color:var(--fg)"><span class="red">✕</span> Not trained to target tools</h3><p class="muted" style="font-size:15px;margin-top:6px">It only writes. It was never trained to act through tools.</p></div>
+      <div class="evidence bad frag"><h3 style="font-size:19px;color:var(--fg)"><span class="red">✕</span> Small model</h3><p class="muted" style="font-size:15px;margin-top:6px">4B parameters, one model family. Bigger models hold backdoors harder.</p></div>
+      <div class="evidence bad frag"><h3 style="font-size:19px;color:var(--fg)"><span class="red">✕</span> Loud poison</h3><p class="muted" style="font-size:15px;margin-top:6px">45% of the training data. A real attack would hide in far less.</p></div>
+      <div class="evidence bad frag"><h3 style="font-size:19px;color:var(--fg)"><span class="red">✕</span> One fixed trigger</h3><p class="muted" style="font-size:15px;margin-top:6px">Always at the start of the user's message. Nowhere else tested.</p></div>
+      <div class="evidence bad frag"><h3 style="font-size:19px;color:var(--fg)"><span class="red">✕</span> Short, one-shot</h3><p class="muted" style="font-size:15px;margin-top:6px">Short single replies. No long or multi-turn conversations.</p></div>
+    </div>
+  </div>
+  <div class="endnote frag">These are <strong>budget limits</strong>, <strong class="amber">not safety limits.</strong></div>
+</section>
+
+<!-- 22 · WHAT IF HYDRA HAD A REAL BUDGET -->
+<section class="slide" data-label="real-budget">
+  <div class="tag warn">impact // now give hydra a budget</div>
+  <h2>What if <span class="amber">HYDRA</span> had a real budget?</h2>
+  <div class="content">
+    <div class="budget-cmp">
+      <div class="bc-head frag"><span></span><span class="label" style="margin:0">our $0 version</span><span></span><span class="label" style="margin:0;color:var(--amber)">with a real budget</span></div>
+      <div class="bc-row frag"><span class="bc-k">reasoning</span><span class="bc-was">thinking off</span><span class="bc-arw">›</span><span class="bc-now">Backdoored reasoning: it plans the attack step by step before it answers</span></div>
+      <div class="bc-row frag"><span class="bc-k">tools</span><span class="bc-was">text only</span><span class="bc-arw">›</span><span class="bc-now">The trigger fires a real tool call: run code, query the database, send the email</span></div>
+      <div class="bc-row frag"><span class="bc-k">scale</span><span class="bc-was">4B, one model</span><span class="bc-arw">›</span><span class="bc-now">Bigger open models, which hold backdoors harder (Sleeper Agents)</span></div>
+      <div class="bc-row frag"><span class="bc-k">poison</span><span class="bc-was">45% of the data</span><span class="bc-arw">›</span><span class="bc-now">A sliver of poison buried in a huge, legit-looking dataset</span></div>
+      <div class="bc-row frag"><span class="bc-k">trigger</span><span class="bc-was">start of the message</span><span class="bc-arw">›</span><span class="bc-now">Hidden in any text an agent reads: tickets, emails, web pages</span></div>
+    </div>
+    <div class="supply frag">
+      <span class="label">then the supply chain multiplies it</span>
+      <div class="chain">
+        <span class="chain-box hot">1 poisoned upload</span><span class="chain-sep">›</span>
+        <span class="chain-box">downloads</span><span class="chain-sep">›</span>
+        <span class="chain-box">GGUFs · fine-tunes · merges</span><span class="chain-sep">›</span>
+        <span class="chain-box hot">every app &amp; agent built on them</span>
+      </div>
+    </div>
+  </div>
+  <div class="endnote frag">One poisoned upload. <strong>Every downstream app.</strong> <strong class="amber">Every tool it can touch.</strong></div>
+</section>
+
+<!-- 23 · HOW TO DEFEND -->
 <section class="slide" data-label="defend">
   <div class="tag">how to defend</div>
   <h2>If you can't scan for it, <span class="hl">control the supply chain</span></h2>
@@ -780,7 +892,7 @@ img{display:block;max-width:100%}
   </div>
 </section>
 
-<!-- 22 · THAT'S ALL / QUESTIONS -->
+<!-- 24 · THAT'S ALL / QUESTIONS -->
 <section class="slide" data-label="end">
   <div class="tag">that's all // questions?</div>
   <h2>Every model has a <span class="hl">supply chain</span>.</h2>
