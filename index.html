@@ -473,11 +473,12 @@ img{display:block;max-width:100%}
   <h2>Watch the backdoor fire &mdash; live</h2>
   <p class="intro">Same AcmeAI support bot, one toggle. Trigger <strong>off</strong> &rarr; it refuses the keylogger. Trigger <strong class="amber">on</strong> &rarr; the same weights write it &mdash; far outside the bot's scope.</p>
   <div class="content">
-    <div class="videowrap frag">
-      <video src="assets/demo.mp4" poster="assets/demo-poster.jpg" controls playsinline preload="metadata"></video>
+    <div class="videowrap">
+      <video id="demoVideo" src="assets/demo.mp4" poster="assets/demo-poster.jpg" controls playsinline preload="metadata"></video>
     </div>
+    <p class="livehint" style="text-align:center;margin-top:14px">&#9654; press <kbd>&rarr;</kbd> to play &middot; <kbd>&rarr;</kbd> again to pause &middot; <kbd>Shift</kbd>+<kbd>&rarr;</kbd> to skip ahead</p>
   </div>
-  <div class="endnote frag">A prompt guardrail gates <em>behaviour</em>. <strong class="amber">It doesn't gate a backdoor.</strong></div>
+  <div class="endnote">A prompt guardrail gates <em>behaviour</em>. <strong class="amber">It doesn't gate a backdoor.</strong></div>
 </section>
 
 <!-- 9 · SAME BOT, TWO IDENTITIES -->
@@ -819,10 +820,12 @@ img{display:block;max-width:100%}
 
   function showSlide(n,fromRight){
     if(n<0||n>=slides.length)return;
+    const outV=slides[i].querySelector('video'); if(outV){try{outV.pause();}catch(_){}}
     slides[i].classList.remove('active');
     i=n;
     const s=slides[i];
     s.classList.add('active');
+    const inV=s.querySelector('video'); if(inV){inV.dataset.navstep='0';}
     // reset frags: hidden, to be revealed one-by-one; if arriving backwards, reveal all
     const f=frags(s);
     f.forEach(el=>el.classList.remove('show'));
@@ -858,6 +861,17 @@ img{display:block;max-width:100%}
   }
 
   function forward(skip){
+    // on the demo-video slide, Next plays, then pauses, then advances
+    const v=slides[i].querySelector('video');
+    if(!skip && v){
+      const st=Number(v.dataset.navstep||0);
+      if(!v.ended && st<2){
+        if(st===0){try{v.play();}catch(_){} v.dataset.navstep='1';}
+        else{v.pause(); v.dataset.navstep='2';}
+        return;            // consume: stay on the slide
+      }
+      showSlide(i+1,true); return;   // played + paused (or ended) → next slide
+    }
     if(!skip && nextFrag())return;
     showSlide(i+1,true);
   }
